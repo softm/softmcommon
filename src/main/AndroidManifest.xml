@@ -1,5 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="net.softm.lib" >
+<!-- SOFTM-API36 날짜:20261029 : AGP 8의 namespace는 모듈 Gradle 설정 사용 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" >
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 </manifest>

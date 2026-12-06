@@ -5,10 +5,7 @@
     <item android:state_pressed="true"
         android:drawable="@drawable/input_pressed"
         />
-    <!-- focused -->
-    <item android:state_focused="true"
-        android:drawable="@drawable/input"
-        />
+
     <!-- disabled -->
     <item android:state_enabled="false"
         android:drawable="@drawable/input_disabled"

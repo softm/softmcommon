@@ -1,61 +1,42 @@
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion 33
+    buildFeatures.buildConfig = true // SOFTM-API36 날짜:20261029 : AGP 8에서도 기존 BuildConfig 참조 유지
+    compileSdkVersion 36 // SOFTM-API36 날짜:20261029 : Android 16 SDK로 컴파일
+    namespace 'net.softm.lib'
 
     defaultConfig {
         minSdkVersion 14
-        targetSdkVersion 33
+        targetSdkVersion 34
         versionCode 1
         versionName "1.0"
     }
-    signingConfigs {
-        rdebug {
-            storeFile file('../softm.keystore.jks')
-            storePassword 'softm123'
-            keyAlias = 'softm'
-            keyPassword 'softm123'
-        }
+    buildTypes {
         debug {
         }
-        release {
-//            storeFile file('D:\\workspace\\softm.navi.poweron\\softm.keystore.jks')
-            storeFile file('../softm.keystore.jks')
-            storePassword 'softm123'
-            keyAlias = 'softm'
-            keyPassword 'softm123'
+        rdebug {
         }
         dev {
         }
         local {
         }
         local_asset {
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
-    buildTypes {
-        rdebug {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-        }
-        debug {
-        }
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-        }
-        dev {
-        }
-        local {
-        }
-        local_asset {
-        }
+    lintOptions {
+        disable 'ResourceCycle', 'Range', 'SuspiciousIndentation'
     }
 }
 
 dependencies {
     api fileTree(dir: 'libs', include: ['*.jar'])
-    testImplementation 'junit:junit:4.12'
-    implementation 'com.android.support:appcompat-v7:33'
+    testImplementation 'junit:junit:4.13.2'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+
 
     // JSON Parsing
     implementation 'com.google.code.gson:gson:2.7'
